@@ -16,7 +16,31 @@ Orchestrator for CTV Repositories.
 - Docker
 - Docker compose
 
-### 1. Configure ports and start the services
+### 1. Generate your .env file or use our example
+```powershell
+cp .env.example .env
+```
+### 2. Run the compose file
+```powershell
+docker compose up -d --pull always
+```
+
+### 3. Configure Grafana
+
+- Go to http://localhost:3000
+- Login using admin/admin
+- Skip password change
+- Go to connections / datasources on the left menu
+- Add prometheus as data source with URL http://prometheus:9090
+- Add tempo as data source with URL http://tempo:3200
+- Add opensearch as data source with URL http://opensearch:9200, scroll down and click "Get Version and Save"
+- On the top right side, import dashboard
+- Paste the content of `dashboard.json`
+- Refresh each chart to revalidate the datasource
+
+### 4. K6 - Run load tests
+
+#### Configure ports and start the services
 
 Open PowerShell at the `ctv-full` directory and configure these host ports in
 the same terminal you will use to start the services and run the tests:
@@ -44,7 +68,7 @@ Wait until `db_ctv` and `db_vuelos` are healthy and the `ctv`, `vuelos`,
 test data on startup. The frontend is available at `http://localhost:8081`;
 k6 reaches the API inside Docker at `http://ctv:4000`.
 
-### 2. K6 - Load tests
+#### Run tests
 
 Run each command from the `ctv-full` directory, in the same PowerShell terminal
 where you configured the ports. Each command runs one test and exports a JSON
@@ -143,19 +167,6 @@ docker compose --env-file .env.example -p ctv-loadtest --profile load-tests run 
 All POST tests use the gradual profile: eight minutes, ramping through 5, 10,
 20, and 40 VUs before ramping down to zero. They create persistent data; use a
 disposable or dedicated test environment, not production.
-
-### 3. Configure Grafana
-
-- Go to http://localhost:3000
-- Login using admin/admin
-- Skip password change
-- Go to connections / datasources on the left menu
-- Add prometheus as data source with URL http://prometheus:9090
-- Add tempo as data source with URL http://tempo:3200
-- Add opensearch as data source with URL http://opensearch:9200, scroll down and click "Get Version and Save"
-- On the top right side, import dashboard
-- Paste the content of `dashboard.json`
-- Refresh each chart to revalidate the datasource
 
 ## How do I use it?
 
