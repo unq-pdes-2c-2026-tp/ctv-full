@@ -16,7 +16,6 @@ Orchestrator for CTV Repositories.
 - Docker
 - Docker compose
 
-### K6 - Load tests
 ### 1. Configure ports and start the services
 
 Open PowerShell at the `ctv-full` directory and configure these host ports in
@@ -45,7 +44,7 @@ Wait until `db_ctv` and `db_vuelos` are healthy and the `ctv`, `vuelos`,
 test data on startup. The frontend is available at `http://localhost:8081`;
 k6 reaches the API inside Docker at `http://ctv:4000`.
 
-### 2. Run the tests
+### 2. K6 - Load tests
 
 Run each command from the `ctv-full` directory, in the same PowerShell terminal
 where you configured the ports. Each command runs one test and exports a JSON
